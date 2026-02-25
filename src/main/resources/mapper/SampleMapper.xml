@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.study.jwt.repository.mapper.SampleMapper">
+
+    <resultMap id="SampleResultMap" type="com.study.jwt.dto.SampleDto">
+        <id property="id" column="id"/>
+        <result property="title" column="title"/>
+        <result property="content" column="content"/>
+        <result property="author" column="author"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="SampleResultMap">
+        SELECT id, title, content, author,
+               FORMAT(created_at, 'yyyy-MM-dd HH:mm') AS created_at
+        FROM sample_board
+        ORDER BY id DESC
+    </select>
+
+    <select id="findById" parameterType="long" resultMap="SampleResultMap">
+        SELECT id, title, content, author,
+               FORMAT(created_at, 'yyyy-MM-dd HH:mm') AS created_at
+        FROM sample_board
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.study.jwt.dto.SampleDto">
+        INSERT INTO sample_board (title, content, author, created_at)
+        VALUES (#{title}, #{content}, #{author}, NOW())
+    </insert>
+
+    <update id="update" parameterType="com.study.jwt.dto.SampleDto">
+        UPDATE sample_board
+        SET title = #{title}, content = #{content}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete" parameterType="long">
+        DELETE FROM sample_board WHERE id = #{id}
+    </delete>
+
+</mapper>

@@ -1,0 +1,67 @@
+spring:
+  application:
+    name: jwt-study
+
+  # H2 인메모리 DB (개발용)
+  datasource:
+    url: jdbc:h2:mem:jwtdb;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  # JPA (인증/사용자 관리)
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+
+  # Redis (Refresh Token, 블랙리스트, 로그인실패)
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 6000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 2
+
+  # Thymeleaf
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    cache: false
+    encoding: UTF-8
+
+# MyBatis (업무 SQL)
+mybatis:
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: com.study.jwt.dto
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+
+# JWT 설정
+jwt:
+  # Base64 인코딩된 256비트 이상 시크릿 키 (운영 시 환경변수로 관리)
+  secret: dGhpcy1pcy1hLXZlcnktbG9uZy1zZWNyZXQta2V5LWZvci1qd3Qtc3R1ZHktcHJvamVjdC0yMDI0
+  access-token-expiration: 1800000   # 30분 (ms)
+  refresh-token-expiration: 604800000 # 7일 (ms)
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.study.jwt: DEBUG
+    org.springframework.security: INFO
