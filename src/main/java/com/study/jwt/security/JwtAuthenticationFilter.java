@@ -1,6 +1,6 @@
 package com.study.jwt.security;
 
-import com.study.jwt.service.RedisService;
+//import com.study.jwt.service.RedisService;
 import com.study.jwt.util.JwtUtil;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -22,7 +22,7 @@ import java.util.List;
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtUtil jwtUtil;
-    private final RedisService redisService;
+    //private final RedisService redisService;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request,
@@ -32,13 +32,13 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String token = resolveToken(request);
 
         if (StringUtils.hasText(token)) {
-            // 블랙리스트 확인 (로그아웃된 토큰)
-            if (redisService.isBlacklisted(token)) {
-                log.warn("블랙리스트 토큰 접근 차단: {}", request.getRequestURI());
-                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-                response.getWriter().write("{\"message\":\"로그아웃된 토큰입니다.\"}");
-                return;
-            }
+            // 블랙리스트 확인 (로그아웃된 토큰) - Redis 비활성화로 주석 처리
+//            if (redisService.isBlacklisted(token)) {
+//                log.warn("블랙리스트 토큰 접근 차단: {}", request.getRequestURI());
+//                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+//                response.getWriter().write("{\"message\":\"로그아웃된 토큰입니다.\"}");
+//                return;
+//            }
 
             if (jwtUtil.validateToken(token) && jwtUtil.isAccessToken(token)) {
                 String username = jwtUtil.getUsername(token);

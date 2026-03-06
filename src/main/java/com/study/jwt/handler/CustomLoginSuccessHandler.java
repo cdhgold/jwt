@@ -1,6 +1,6 @@
 package com.study.jwt.handler;
 
-import com.study.jwt.service.RedisService;
+//import com.study.jwt.service.RedisService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
@@ -16,7 +16,7 @@ import java.io.IOException;
 @RequiredArgsConstructor
 public class CustomLoginSuccessHandler extends SimpleUrlAuthenticationSuccessHandler {
 
-    private final RedisService redisService;
+    //private final RedisService redisService;
 
     @Override
     public void onAuthenticationSuccess(HttpServletRequest request,
@@ -25,9 +25,9 @@ public class CustomLoginSuccessHandler extends SimpleUrlAuthenticationSuccessHan
         String username = authentication.getName();
         String ip = getClientIp(request);
 
-        // 로그인 성공 시 실패 횟수 초기화
-        redisService.resetLoginFailure(username);
-        redisService.resetLoginFailure(ip);
+        // 로그인 성공 시 실패 횟수 초기화 - Redis 비활성화로 주석 처리
+//        redisService.resetLoginFailure(username);
+//        redisService.resetLoginFailure(ip);
 
         log.info("로그인 성공: username={}, ip={}", username, ip);
 

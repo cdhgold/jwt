@@ -14,14 +14,14 @@
 
     <select id="findAll" resultMap="SampleResultMap">
         SELECT id, title, content, author,
-               FORMAT(created_at, 'yyyy-MM-dd HH:mm') AS created_at
+               FORMATDATETIME(created_at, 'yyyy-MM-dd HH:mm') AS created_at
         FROM sample_board
         ORDER BY id DESC
     </select>
 
     <select id="findById" parameterType="long" resultMap="SampleResultMap">
         SELECT id, title, content, author,
-               FORMAT(created_at, 'yyyy-MM-dd HH:mm') AS created_at
+               FORMATDATETIME(created_at, 'yyyy-MM-dd HH:mm') AS created_at
         FROM sample_board
         WHERE id = #{id}
     </select>

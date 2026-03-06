@@ -4,7 +4,7 @@ import com.study.jwt.handler.CustomLoginFailureHandler;
 import com.study.jwt.handler.CustomLoginSuccessHandler;
 import com.study.jwt.security.IpBlockFilter;
 import com.study.jwt.security.JwtAuthenticationFilter;
-import com.study.jwt.service.RedisService;
+//import com.study.jwt.service.RedisService;
 import com.study.jwt.util.JwtUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
@@ -30,7 +30,7 @@ import java.util.List;
 public class SecurityConfig {
 
     private final JwtUtil jwtUtil;
-    private final RedisService redisService;
+    //private final RedisService redisService;
     private final CustomLoginSuccessHandler loginSuccessHandler;
     private final CustomLoginFailureHandler loginFailureHandler;
 
@@ -46,13 +46,13 @@ public class SecurityConfig {
 
     @Bean
     public JwtAuthenticationFilter jwtAuthenticationFilter() {
-        return new JwtAuthenticationFilter(jwtUtil, redisService);
+        return new JwtAuthenticationFilter(jwtUtil);
     }
 
-    @Bean
-    public IpBlockFilter ipBlockFilter() {
-        return new IpBlockFilter(redisService);
-    }
+//    @Bean
+//    public IpBlockFilter ipBlockFilter() {
+//        return new IpBlockFilter(redisService);
+//    }
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -106,8 +106,8 @@ public class SecurityConfig {
                 .frameOptions(frame -> frame.sameOrigin())
             );
 
-        // IP 차단 필터 (가장 먼저 실행)
-        http.addFilterBefore(ipBlockFilter(), UsernamePasswordAuthenticationFilter.class);
+        // IP 차단 필터 - Redis 비활성화로 주석 처리
+//        http.addFilterBefore(ipBlockFilter(), UsernamePasswordAuthenticationFilter.class);
         // JWT 필터 (API 인증)
         http.addFilterBefore(jwtAuthenticationFilter(), UsernamePasswordAuthenticationFilter.class);
 
