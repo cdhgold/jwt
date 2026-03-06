@@ -1,5 +1,6 @@
 package com.study.jwt.config;
 
+/* Redis 비활성화 (CI/CD 구성 시 주석 해제)
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -33,3 +34,4 @@ public class RedisConfig {
         return template;
     }
 }
+*/

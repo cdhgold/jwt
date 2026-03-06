@@ -24,17 +24,17 @@ spring:
         format_sql: true
         dialect: org.hibernate.dialect.H2Dialect
 
-  # Redis (Refresh Token, 블랙리스트, 로그인실패)
-  data:
-    redis:
-      host: localhost
-      port: 6379
-      timeout: 6000ms
-      lettuce:
-        pool:
-          max-active: 8
-          max-idle: 8
-          min-idle: 2
+# Redis 비활성화 (CI/CD 구성 시 주석 해제)
+#  data:
+#    redis:
+#      host: localhost
+#      port: 6379
+#      timeout: 6000ms
+#      lettuce:
+#        pool:
+#          max-active: 8
+#          max-idle: 8
+#          min-idle: 2
 
   # Thymeleaf
   thymeleaf:
