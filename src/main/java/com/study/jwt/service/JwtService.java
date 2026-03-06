@@ -16,7 +16,7 @@ import org.springframework.stereotype.Service;
 public class JwtService {
 
     private final JwtUtil jwtUtil;
-    //private final RedisService redisService;
+    private final RedisService redisService;
     private final AuthenticationManager authenticationManager;
 
     /**
@@ -33,8 +33,8 @@ public class JwtService {
         String accessToken = jwtUtil.generateAccessToken(username, role);
         String refreshToken = jwtUtil.generateRefreshToken(username);
 
-        // Refresh Token Redis 저장 - Redis 비활성화로 주석 처리
-//        redisService.saveRefreshToken(username, refreshToken, jwtUtil.getRefreshTokenExpiration());
+        // Refresh Token을 Redis에 저장
+        redisService.saveRefreshToken(username, refreshToken, jwtUtil.getRefreshTokenExpiration());
 
         log.info("JWT 토큰 발급: username={}", username);
 
@@ -56,11 +56,11 @@ public class JwtService {
 
         String username = jwtUtil.getUsername(refreshToken);
 
-        // Redis에 저장된 Refresh Token과 비교 - Redis 비활성화로 주석 처리
-//        String storedToken = redisService.getRefreshToken(username);
-//        if (!refreshToken.equals(storedToken)) {
-//            throw new IllegalArgumentException("Refresh Token이 일치하지 않습니다.");
-//        }
+        // Redis에 저장된 Refresh Token과 비교
+        String storedToken = redisService.getRefreshToken(username);
+        if (!refreshToken.equals(storedToken)) {
+            throw new IllegalArgumentException("Refresh Token이 일치하지 않습니다.");
+        }
 
         // 새 Access Token 발급 (Refresh Token은 그대로 사용)
         // 역할 정보는 기존 토큰에서 가져올 수 없으므로 DB 재조회 없이 재발급
@@ -82,14 +82,14 @@ public class JwtService {
      * 로그아웃 (Access Token 블랙리스트 + Refresh Token 삭제)
      */
     public void logout(String accessToken, String username) {
-        // Access Token 블랙리스트 등록 - Redis 비활성화로 주석 처리
-//        if (jwtUtil.validateToken(accessToken)) {
-//            long remainingTime = jwtUtil.getRemainingTime(accessToken);
-//            redisService.addToBlacklist(accessToken, remainingTime);
-//        }
+        // Access Token 블랙리스트 등록
+        if (jwtUtil.validateToken(accessToken)) {
+            long remainingTime = jwtUtil.getRemainingTime(accessToken);
+            redisService.addToBlacklist(accessToken, remainingTime);
+        }
 
-        // Refresh Token 삭제 - Redis 비활성화로 주석 처리
-//        redisService.deleteRefreshToken(username);
+        // Refresh Token 삭제
+        redisService.deleteRefreshToken(username);
 
         log.info("JWT 로그아웃: username={}", username);
     }
