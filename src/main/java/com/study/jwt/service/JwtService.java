@@ -56,11 +56,11 @@ public class JwtService {
 
         String username = jwtUtil.getUsername(refreshToken);
 
-        // Redis 비활성화 - Refresh Token 비교 생략 (Redis 활성화 시 주석 해제)
-//        String storedToken = redisService.getRefreshToken(username);
-//        if (!refreshToken.equals(storedToken)) {
-//            throw new IllegalArgumentException("Refresh Token이 일치하지 않습니다.");
-//        }
+        // Redis에 저장된 Refresh Token과 비교
+        String storedToken = redisService.getRefreshToken(username);
+        if (!refreshToken.equals(storedToken)) {
+            throw new IllegalArgumentException("Refresh Token이 일치하지 않습니다.");
+        }
 
         // 새 Access Token 발급 (Refresh Token은 그대로 사용)
         // 역할 정보는 기존 토큰에서 가져올 수 없으므로 DB 재조회 없이 재발급
